@@ -122,6 +122,10 @@ html.mobile-menu-open .portfolio-index-page .site-header {
   background: #f6f6f8;
 }
 
+.directory-filters__scroll {
+  display: contents;
+}
+
 .directory-filter {
   display: inline-flex;
   min-width: 0;
@@ -352,24 +356,38 @@ html.mobile-menu-open .portfolio-index-page .site-header {
 
 @media (max-width: 850px) {
   .directory-filters {
-    display: flex;
-    justify-content: flex-start;
+    display: block;
     min-height: 64px;
     margin-bottom: 20px;
+    padding: 8px;
+    overflow: hidden;
+  }
+
+  .directory-filters__scroll {
+    display: flex;
+    gap: 4px;
+    width: 100%;
     overflow-x: auto;
     overscroll-behavior-inline: contain;
+    scroll-snap-type: x proximity;
     scrollbar-width: none;
   }
 
-  .directory-filters::-webkit-scrollbar {
+  .directory-filters__scroll::-webkit-scrollbar {
     display: none;
   }
 
   .directory-filter {
-    min-width: 110px;
+    min-width: 0;
     min-height: 48px;
-    flex: 1 0 110px;
-    padding: 12px 18px;
+<<<<<<< HEAD
+    /* Three full tabs plus a preview of the next tab invite horizontal swiping. */
+    flex: 0 0 calc((100% - 40px) / 3);
+    scroll-snap-align: start;
+=======
+    flex: 0 0 calc((100% - 8px) / 3);
+>>>>>>> 18937f29df4d956d863bc11ed0e407dd3ddbdde0
+    padding: 12px 4px;
     font-size: 14px;
   }
 }
