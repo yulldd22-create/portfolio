@@ -66,10 +66,6 @@
 }
 
 .product-detail-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 21px;
   margin-top: clamp(16px, 3vw, 34px);
 }
 
@@ -82,16 +78,6 @@
 
 .product-detail-actions .pill:hover {
   background: #446cff;
-}
-
-.product-detail-actions a:last-child {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--detail-text);
-  font-size: 14px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 .product-detail-cover {
