@@ -38,6 +38,9 @@
     const cards = scope ? [...scope.querySelectorAll('[data-work-category]')] : [];
     const status = document.querySelector('[data-filter-status]');
     if (!buttons.length || !cards.length) return;
+    const requested = new URLSearchParams(window.location.search).get('category');
+    const requestedButton = buttons.find(button => button.dataset.workFilter === requested);
+    const initialButton = requestedButton || buttons.find(button => button.getAttribute('aria-pressed') === 'true');
     const filter = value => {
       let count = 0;
       cards.forEach(card => {
@@ -48,9 +51,20 @@
       buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.workFilter === value)));
       if (status) status.textContent = `${count}개의 작업`;
     };
-    buttons.forEach(button => button.addEventListener('click', () => filter(button.dataset.workFilter)));
-    filter(buttons.find(button => button.getAttribute('aria-pressed') === 'true')?.dataset.workFilter || 'all');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const value = button.dataset.workFilter;
+      const url = new URL(window.location.href);
+      filter(value);
+      if (value === 'all') url.searchParams.delete('category');
+      else url.searchParams.set('category', value);
+      if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
+    }));
+    filter(initialButton?.dataset.workFilter || 'all');
     group.hidden = false;
+    const scroller = requestedButton?.closest('.directory-filters__scroll');
+    if (scroller && scroller.scrollWidth > scroller.clientWidth) {
+      scroller.scrollLeft += requestedButton.getBoundingClientRect().left - scroller.getBoundingClientRect().left;
+    }
   });
 
   const imageTriggers = [...document.querySelectorAll('[data-lightbox-src]')];

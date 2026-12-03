@@ -380,13 +380,9 @@ html.mobile-menu-open .portfolio-index-page .site-header {
   .directory-filter {
     min-width: 0;
     min-height: 48px;
-<<<<<<< HEAD
     /* Three full tabs plus a preview of the next tab invite horizontal swiping. */
     flex: 0 0 calc((100% - 40px) / 3);
     scroll-snap-align: start;
-=======
-    flex: 0 0 calc((100% - 8px) / 3);
->>>>>>> 18937f29df4d956d863bc11ed0e407dd3ddbdde0
     padding: 12px 4px;
     font-size: 14px;
   }
@@ -517,6 +513,42 @@ html.mobile-menu-open .portfolio-index-page .site-header {
 
   .directory-card__link:hover .directory-card__image img {
     transform: scale(var(--card-zoom, 1));
+  }
+}
+
+@media screen {
+  .directory-card--product .directory-card__link::after {
+    inset: 0;
+    background: linear-gradient(180deg, transparent 43%, #08090dc0 74%, #08090d 100%);
+    opacity: 1;
+  }
+
+  .directory-card--product .directory-card__link:is(:hover, :focus-visible) {
+    border-color: #648aff;
+  }
+
+  .directory-card--product .directory-card__caption,
+  .directory-card--product .directory-card__link:focus-visible .directory-card__caption {
+    inset: auto clamp(18px, 2vw, 28px) clamp(18px, 2vw, 28px);
+    padding-right: 46px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .directory-card--product .directory-card__caption h2 {
+    max-width: 100%;
+    font-size: clamp(19px, 1.7vw, 25px);
+  }
+
+  .directory-card--product .directory-card__caption .directory-card__category {
+    max-width: 100%;
+    margin-top: 5px;
+    color: #d6d8e4;
+  }
+
+  .directory-card--product .directory-card__link:is(:hover, :focus-visible) .directory-card__arrow {
+    background: var(--directory-point);
+    color: #fff;
   }
 }
 
